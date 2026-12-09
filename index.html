@@ -329,8 +329,22 @@
       display: flex;
       flex-direction: column;
     }
-    .placard-stage { margin-top: auto; padding-top: 48px; width: 100%; }
+    .placard-stage { margin: auto; padding: 40px 0; width: 100%; }
+    .placard {
+      border-radius: 6px;
+      box-shadow: 0 -3px 0 var(--sky) inset, 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
     .panel { align-items: center; padding: 56px; }
+  }
+
+  /* Keep the left panel in view while the form scrolls on tall-enough screens */
+  @media (min-width: 900px) and (min-height: 640px) {
+    .hero {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      align-self: start;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
