@@ -260,6 +260,10 @@
   .choice input:focus-visible + span { box-shadow: 0 0 0 3px var(--sky); border-color: var(--navy); }
   .field.invalid .choice span { border-color: var(--error); }
 
+  fieldset.levels { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .levels-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .levels label { font-weight: 600; font-size: 0.9rem; color: var(--muted); }
+
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
   .submit {
@@ -417,6 +421,37 @@
           <p class="err" data-i18n="expErr">Choose how many conferences you've attended.</p>
         </fieldset>
 
+        <fieldset class="levels">
+          <legend data-i18n="lvLabel">How well do you speak each language?</legend>
+          <p class="hint" data-i18n="lvHint">This helps us place you in a committee.</p>
+          <div class="levels-grid">
+            <div class="field" data-field="english">
+              <label for="english" data-i18n="lvEnglish">English</label>
+              <select id="english" name="english" required>
+            <option value="" data-i18n="lvPick">Choose a level</option>
+            <option value="native" data-i18n="lvNative">Native</option>
+            <option value="fluent" data-i18n="lvFluent">Fluent</option>
+            <option value="experienced" data-i18n="lvExp">Experienced</option>
+            <option value="a-bit" data-i18n="lvBit">A bit</option>
+            <option value="none" data-i18n="lvNone">None</option>
+              </select>
+              <p class="err" data-i18n="lvErrEn">Choose your English level.</p>
+            </div>
+            <div class="field" data-field="spanish">
+              <label for="spanish" data-i18n="lvSpanish">Spanish</label>
+              <select id="spanish" name="spanish" required>
+            <option value="" data-i18n="lvPick">Choose a level</option>
+            <option value="native" data-i18n="lvNative">Native</option>
+            <option value="fluent" data-i18n="lvFluent">Fluent</option>
+            <option value="experienced" data-i18n="lvExp">Experienced</option>
+            <option value="a-bit" data-i18n="lvBit">A bit</option>
+            <option value="none" data-i18n="lvNone">None</option>
+              </select>
+              <p class="err" data-i18n="lvErrEs">Choose your Spanish level.</p>
+            </div>
+          </div>
+        </fieldset>
+
         <!-- Spam trap: real people never see or fill this -->
         <div class="hp" aria-hidden="true">
           <label for="website">Website</label>
@@ -462,6 +497,10 @@ const T = {
     schoolLabel: "School", schoolErr: "Enter the name of your school.",
     expLabel: "How many MUN conferences have you attended?", expHint: "First-timers are welcome.",
     expErr: "Choose how many conferences you've attended.",
+    lvLabel: "How well do you speak each language?", lvHint: "This helps us place you in a committee.",
+    lvEnglish: "English", lvSpanish: "Spanish", lvPick: "Choose a level",
+    lvNative: "Native", lvFluent: "Fluent", lvExp: "Experienced", lvBit: "A bit", lvNone: "None",
+    lvErrEn: "Choose your English level.", lvErrEs: "Choose your Spanish level.",
     submit: "Register", sending: "Registering…",
     netErr: "We couldn't send your registration. Check your connection and press Register again.",
     privacy: "We only use this information to organize Harkness MUN 2027 and contact you about it.",
@@ -485,6 +524,10 @@ const T = {
     schoolLabel: "Escuela", schoolErr: "Escribe el nombre de tu escuela.",
     expLabel: "¿A cuántas conferencias de MUN has asistido?", expHint: "Si es tu primera vez, eres bienvenido.",
     expErr: "Elige a cuántas conferencias has asistido.",
+    lvLabel: "¿Qué tan bien hablas cada idioma?", lvHint: "Esto nos ayuda a asignarte a un comité.",
+    lvEnglish: "Inglés", lvSpanish: "Español", lvPick: "Elige un nivel",
+    lvNative: "Nativo", lvFluent: "Fluido", lvExp: "Con experiencia", lvBit: "Un poco", lvNone: "Nada",
+    lvErrEn: "Elige tu nivel de inglés.", lvErrEs: "Elige tu nivel de español.",
     submit: "Registrarme", sending: "Registrando…",
     netErr: "No pudimos enviar tu registro. Revisa tu conexión y presiona Registrarme otra vez.",
     privacy: "Solo usamos esta información para organizar Harkness MUN 2027 y contactarte sobre la conferencia.",
@@ -529,7 +572,9 @@ const checks = {
   email:  v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
   grade:  v => v !== "",
   school: v => v.trim().length >= 2,
-  experience: v => v !== ""
+  experience: v => v !== "",
+  english: v => v !== "",
+  spanish: v => v !== ""
 };
 
 // Reads a field's value; the experience question is a group of radio buttons.
@@ -581,6 +626,8 @@ form.addEventListener("submit", async e => {
     grade: $("grade").value,
     school: $("school").value.trim(),
     experience: val("experience"),
+    english: $("english").value,
+    spanish: $("spanish").value,
     lang,
     website: $("website").value
   };
